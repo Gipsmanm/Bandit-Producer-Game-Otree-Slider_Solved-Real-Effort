@@ -1,0 +1,25 @@
+# Python
+/venv/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment settings
+venv
+.env
+.env.*
+!.env.example
+
+# oTree databases and generated files
+*.sqlite3
+*.sqlite3-*
+*.otreezip
+/_static_root/
+/staticfiles/
+/__temp*/
+
+# macOS and editor files
+.DS_Store
+.idea/
+*~

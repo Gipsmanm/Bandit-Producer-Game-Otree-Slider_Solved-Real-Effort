@@ -1,0 +1,41 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Player <strong>B</strong> (Phase 1)
+{% endblock %}
+
+{% block content %}
+
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card decision">
+    <p>
+        In this game you have been assigned the role of Player B.<br>
+        Your, Player A  and Player C decision will determine the percentage of Player D's points production that will be transferred to you.<br>
+    </p>
+  
+    <b>Enter the percentage (from 0 to 100) of Player D's points production that will be transferred to you:</b>
+
+    {{ formfields }}
+
+    <p> Click the 'Next' button to move forward. Then Phase 2 will begin, in which Player C will produce.<br>
+        It may take a few minutes.
+
+    <div class="next-button">
+        {{ next_button }}
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('page-load-sound').play();
+    });
+</script>
+
+{% endblock %}

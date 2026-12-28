@@ -1,0 +1,117 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Results (Round {{ round_number }}/{{ num_rounds }})
+{% endblock %}
+
+{% block content %}
+<audio id="results_sound" src="{% static 'wave.mp3' %}" preload="auto"></audio>
+
+<div class="experiment-card results">
+
+    <p>
+        This round: Player A set <strong>{{ tax_amount_A }}%</strong> &bull;
+        Player B set <strong>{{ tax_amount_B }}%</strong> &bull;
+        Combined: <strong>{{ total_tax_capped }}%</strong>
+    </p>
+
+    {% if allocation_choice == 'A' %}
+    <div class="choice-banner choice-A">
+        Player C chose: <strong>Pay Player A only</strong> &mdash;
+        A's {{ tax_amount_A }}% applies &bull; B receives 0%
+    </div>
+    {% elif allocation_choice == 'B' %}
+    <div class="choice-banner choice-B">
+        Player C chose: <strong>Pay Player B only</strong> &mdash;
+        B's {{ tax_amount_B }}% applies &bull; A receives 0%
+    </div>
+    {% else %}
+    <div class="choice-banner choice-default">
+        Player C chose: <strong>Pay both</strong> &mdash;
+        A: {{ tax_amount_A }}% &bull; B: {{ tax_amount_B }}% &bull; Combined active: {{ combined_active }}%
+    </div>
+    {% endif %}
+
+    <p>
+        Player C's tax reduction level: <strong>{{ protection_pct }}%</strong> &bull;
+        Points produced: <strong>{{ round_sliders_solved }}</strong>
+    </p>
+
+    <div class="breakdown">
+        <div class="bd-cell {% if player.id_in_group == 1 %}you{% endif %}">
+            <div class="lbl">Player A earns{% if player.id_in_group == 1 %} <span class="you-tag">← you</span>{% endif %}</div>
+            <div class="val">{{ payoff_A }}</div>
+        </div>
+        <div class="bd-cell {% if player.id_in_group == 2 %}you{% endif %}">
+            <div class="lbl">Player B earns{% if player.id_in_group == 2 %} <span class="you-tag">← you</span>{% endif %}</div>
+            <div class="val">{{ payoff_B }}</div>
+        </div>
+        <div class="bd-cell {% if player.id_in_group == 3 %}you{% endif %}">
+            <div class="lbl">Player C earns{% if player.id_in_group == 3 %} <span class="you-tag">← you</span>{% endif %}</div>
+            <div class="val">{{ payoff_C }}</div>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Round<br>({{ round_number }}/{{ num_rounds }})</th>
+                    <th rowspan="2">A rate</th>
+                    <th rowspan="2">B rate</th>
+                    <th rowspan="2">Who paid</th>
+                    <th colspan="2">Player C</th>
+                    <th rowspan="2">Your Payoff</th>
+                </tr>
+                <tr>
+                    <th>Tax reduction</th>
+                    <th>Produced</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for round in round_results %}
+                <tr {% if round.round_number == round_number %}class="current-round"{% endif %}>
+                    <td>{{ round.round_number }}</td>
+                    <td>{{ round.tax_amount_A }}</td>
+                    <td>{{ round.tax_amount_B }}</td>
+                    <td>{{ round.allocation_choice }}</td>
+                    <td>{{ round.protection_pct }}</td>
+                    <td>{{ round.round_sliders_solved }}</td>
+                    <td>{{ round.payoff }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="total-payoff-row">
+                    <td colspan="6" class="right-aligned">Your Total Payoff:</td>
+                    <td>{{ total_payoff }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <p style="margin-top:18px;">
+        The bonus conversion rate is <u>100 points = $1.00</u>, rounded to the nearest tenth.
+        {% if round_number == num_rounds %}
+        Please note this may exclude potential commissions.
+        {% endif %}
+    </p>
+
+    {% if round_number == num_rounds %}
+    <p>We invite you to participate in a short survey on the next page.</p>
+    {% endif %}
+
+    <div class="next-button">{{ next_button }}</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var audio = document.getElementById('results_sound');
+        audio.volume = 0.1;
+        audio.play().catch(function(){});
+    });
+</script>
+{% endblock %}

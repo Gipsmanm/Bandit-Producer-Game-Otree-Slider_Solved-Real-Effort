@@ -1,0 +1,153 @@
+{% extends "global/Page.html" %}
+
+{% block title %}Player C — Phase 2: Decisions (Round {{ round_number }}/{{ num_rounds }}){% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ static 'global/allocation.css' }}">
+{% endblock %}
+
+{% block content %}
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+<input type="hidden" name="allocation_choice_player" id="alloc-hidden" value="">
+<input type="hidden" name="protection_pct" id="prot-hidden" value="0">
+
+<div class="experiment-card protection-decision">
+    <p>You are <strong>Player C</strong>. Make two decisions before producing.</p>
+
+    <div class="rates-box">
+        <div class="rate-cell">
+            <div class="lbl">Player A rate</div>
+            <div class="val">{{ tax_amount_A }}%</div>
+        </div>
+        <div class="rate-cell">
+            <div class="lbl">Player B rate</div>
+            <div class="val">{{ tax_amount_B }}%</div>
+        </div>
+        <div class="rate-cell {% if total_tax_capped >= 50 %}high{% endif %}">
+            <div class="lbl">Combined rate</div>
+            <div class="val">{{ total_tax_capped }}%</div>
+        </div>
+    </div>
+
+    <!-- Decision 1 -->
+    <div class="section-title">Decision 1 — Who do you pay?</div>
+    <p class="alloc-required">Select one option to continue *</p>
+    <div class="alloc-options">
+        <button type="button" aria-pressed="false" class="alloc-option" id="opt-default" onclick="selectAlloc('default')">
+            <span class="opt-label">Pay both</span>
+            <span class="opt-rate" id="rate-default">{{ total_tax_capped }}%</span>
+            <span class="opt-desc">Both rates apply.<br>A: {{ tax_amount_A }}%, B: {{ tax_amount_B }}%.</span>
+        </button>
+        <button type="button" aria-pressed="false" class="alloc-option" id="opt-A" onclick="selectAlloc('A')">
+            <span class="opt-label">Pay Player A only</span>
+            <span class="opt-rate" id="rate-A">{{ tax_amount_A }}%</span>
+            <span class="opt-desc">Only A's rate applies.<br>B receives 0%.</span>
+        </button>
+        <button type="button" aria-pressed="false" class="alloc-option" id="opt-B" onclick="selectAlloc('B')">
+            <span class="opt-label">Pay Player B only</span>
+            <span class="opt-rate" id="rate-B">{{ tax_amount_B }}%</span>
+            <span class="opt-desc">Only B's rate applies.<br>A receives 0%.</span>
+        </button>
+    </div>
+    <div class="alloc-error" id="alloc-error">Please select who to pay before continuing.</div>
+
+    <!-- Decision 2 -->
+    <div class="section-title">Decision 2 — Tax reduction level</div>
+    <p style="font-size:14px;">
+        The share of your production going toward tax reduction lowers the active rate — each reduction point reduces it by <strong>10 percentage points</strong> and is consumed (nobody earns from it).
+    </p>
+    <div class="slider-wrap">
+        <input type="range" class="prot-slider" id="prot-range" min="0" max="100" step="10" value="0" list="ticks-pct">
+        <datalist id="ticks-pct">
+            <option value="0"></option><option value="10"></option><option value="20"></option>
+            <option value="30"></option><option value="40"></option><option value="50"></option>
+            <option value="60"></option><option value="70"></option><option value="80"></option>
+            <option value="90"></option><option value="100"></option>
+        </datalist>
+    </div>
+    <div class="ticks-row">
+        <span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span>
+        <span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span><span>100%</span>
+    </div>
+    <div class="big-pct"><span id="pct-display">0</span>%</div>
+
+    {% if round_number > 1 %}
+    <div class="section-title">Previous rounds</div>
+    <div class="table-scroll">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Round</th>
+                    <th rowspan="2">A rate</th>
+                    <th rowspan="2">B rate</th>
+                    <th rowspan="2">Who paid</th>
+                    <th colspan="2">Player C</th>
+                    <th rowspan="2">Your Payoff</th>
+                </tr>
+                <tr>
+                    <th>Tax reduction</th>
+                    <th>Produced</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for round in round_results %}
+            {% if round.round_number < round_number %}
+            <tr>
+                <td>{{ round.round_number }}</td>
+                <td>{{ round.tax_amount_A }}</td>
+                <td>{{ round.tax_amount_B }}</td>
+                <td>{{ round.allocation_choice }}</td>
+                <td>{{ round.protection_pct }}</td>
+                <td>{{ round.round_sliders_solved }}</td>
+                <td>{{ round.payoff }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="next-button">{{ next_button }}</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+<script>
+var currentAlloc = '';
+
+function selectAlloc(choice) {
+    currentAlloc = choice;
+    document.getElementById('alloc-hidden').value = choice;
+    ['default', 'A', 'B'].forEach(function(k) {
+        var option = document.getElementById('opt-' + k);
+        option.classList.toggle('selected', k === choice);
+        option.setAttribute('aria-pressed', k === choice);
+    });
+    document.getElementById('alloc-error').style.display = 'none';
+}
+
+var slider  = document.getElementById('prot-range');
+var display = document.getElementById('pct-display');
+var hidden  = document.getElementById('prot-hidden');
+
+slider.addEventListener('input', function() {
+    display.textContent = slider.value;
+    hidden.value = slider.value;
+});
+
+// Submit guard
+document.addEventListener('submit', function(e) {
+    if (currentAlloc === '') {
+        e.preventDefault();
+        document.getElementById('alloc-error').style.display = 'block';
+        document.getElementById('opt-default').scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+}, true);
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('page-load-sound').play().catch(function(){});
+});
+</script>
+{% endblock %}

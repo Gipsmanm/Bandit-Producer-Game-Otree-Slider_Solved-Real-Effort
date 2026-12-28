@@ -1,0 +1,99 @@
+{% extends "global/Production.html" %}
+
+{% block before_grid_instructions %}
+<div class="slider-text">
+    <p>Phase 2 — Round {{ round_number }}/{{ num_rounds }}. Move sliders to the middle to produce points.</p>
+    <p>
+        <span class="choice-badge">
+            {% if allocation_choice == 'A' %}
+            Your choice: Pay Player A only (Player A {{ tax_amount_A }}% &bull; Player B 0% &bull; you keep {{ keep_if_A }}%)
+            {% elif allocation_choice == 'B' %}
+            Your choice: Pay Player B only (Player B {{ tax_amount_B }}% &bull; Player A 0% &bull; you keep {{ keep_if_B }}%)
+            {% else %}
+            Your choice: Pay both Player A ({{ tax_amount_A }}%) and Player B ({{ tax_amount_B }}%) — you keep {{ keep_default }}%
+            {% endif %}
+        </span>
+    </p>
+</div>
+{% endblock %}
+
+{% block distribution %}
+<div class="dist-table">
+    <div class="dist-cell" id="cell-a">
+        <div class="label">Player A receives</div>
+        <div class="value"><span id="val-a">0</span> pts</div>
+    </div>
+    <div class="dist-cell" id="cell-b">
+        <div class="label">Player B receives</div>
+        <div class="value"><span id="val-b">0</span> pts</div>
+    </div>
+    <div class="dist-cell you" id="cell-c">
+        <div class="label">You keep</div>
+        <div class="value"><span id="val-c">0</span> pts</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block production_scripts %}
+<script>
+"use strict";
+
+ot.onStartPage(function () {
+    vars.classes = {};
+    vars.progress = js_vars.progress;
+    ot.enableInputs();
+});
+
+ot.onInput(function (name, value) {
+    value = parseInt(value);
+    ot.sendLive("move", { name, value });
+});
+
+ot.onLive('feedback', function (data) {
+    vars.classes[data.name] = data.solved ? "is-valid" : null;
+    if (data.solved) {
+        document.getElementById('slider-sound').play().catch(function(){});
+    }
+});
+
+var _taxA   = {{ tax_amount_A }};
+var _taxB   = {{ tax_amount_B }};
+var _choice = '{{ allocation_choice }}';
+var _total  = _taxA + _taxB;
+
+function updateDist(produced) {
+    var a, b;
+    if (_choice === 'A') {
+        a = Math.round(_taxA * produced / 100);
+        b = 0;
+    } else if (_choice === 'B') {
+        a = 0;
+        b = Math.round(_taxB * produced / 100);
+    } else {
+        if (_total <= 100) {
+            a = Math.round(_taxA * produced / 100);
+            b = Math.round(_taxB * produced / 100);
+        } else {
+            a = Math.round(_taxA / _total * produced);
+            b = produced - a;
+        }
+    }
+    var c = Math.max(0, produced - a - b);
+    document.getElementById('val-a').textContent = a;
+    document.getElementById('val-b').textContent = b;
+    document.getElementById('val-c').textContent = c;
+    document.getElementById('cell-a').classList.toggle('zero', a === 0);
+    document.getElementById('cell-b').classList.toggle('zero', b === 0);
+}
+
+ot.onLive('progress', function (data) {
+    Object.assign(vars.progress, data);
+    if (data.terminated) ot.completePage();
+    updateDist(vars.progress.solved);
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('page-load-sound').play().catch(function(){});
+});
+</script>
+{% endblock %}

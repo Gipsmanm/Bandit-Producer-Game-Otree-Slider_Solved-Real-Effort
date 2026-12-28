@@ -1,0 +1,108 @@
+{% extends "global/Page.html" %}
+
+{% block title %}Player C — Phase 2: Tax Reduction Level (Round {{ round_number }}/{{ num_rounds }}){% endblock %}
+
+{% block content %}
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card protection-decision">
+    <p>You are <strong>Player C</strong>. Choose how much of your production to put toward reducing the combined rate.</p>
+
+    <div class="rates-box">
+        <div class="rate-cell">
+            <div class="lbl">Player A rate</div>
+            <div class="val">{{ tax_amount_A }}%</div>
+        </div>
+        <div class="rate-cell">
+            <div class="lbl">Player B rate</div>
+            <div class="val">{{ tax_amount_B }}%</div>
+        </div>
+        <div class="rate-cell {% if total_tax_capped >= 50 %}high{% endif %}">
+            <div class="lbl">Combined rate</div>
+            <div class="val">{{ total_tax_capped }}%</div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        The share of your production going toward tax reduction lowers the combined rate — each reduction point reduces it by <strong>10 percentage points</strong> and is consumed (nobody earns from it).<br>
+        Net rate = max(0%,&nbsp;{{ total_tax_capped }}%&nbsp;&minus;&nbsp;reduction&nbsp;pts&nbsp;&times;&nbsp;10%).
+    </div>
+
+    <p><strong>Tax reduction level:</strong></p>
+    <div class="slider-wrap">
+        <input type="range" class="prot-slider" id="prot-range" min="0" max="100" step="10" value="0" list="ticks-pct">
+        <datalist id="ticks-pct">
+            <option value="0"></option><option value="10"></option><option value="20"></option>
+            <option value="30"></option><option value="40"></option><option value="50"></option>
+            <option value="60"></option><option value="70"></option><option value="80"></option>
+            <option value="90"></option><option value="100"></option>
+        </datalist>
+    </div>
+    <div class="ticks-row">
+        <span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span>
+        <span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span><span>100%</span>
+    </div>
+    <div class="big-pct"><span id="pct-display">0</span>%</div>
+
+    <input type="hidden" name="protection_pct" id="protection_pct" value="0">
+
+    {% if round_number > 1 %}
+    <p style="margin-top:24px;"><strong>Previous rounds:</strong></p>
+    <div class="table-scroll">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Round</th>
+                    <th rowspan="2">A rate</th>
+                    <th rowspan="2">B rate</th>
+                    <th colspan="2">Player C</th>
+                    <th rowspan="2">Your Payoff</th>
+                </tr>
+                <tr>
+                    <th>Tax reduction</th>
+                    <th>Produced</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for round in round_results %}
+            {% if round.round_number < round_number %}
+            <tr>
+                <td>{{ round.round_number }}</td>
+                <td>{{ round.tax_amount_A }}</td>
+                <td>{{ round.tax_amount_B }}</td>
+                <td>{{ round.protection_pct }}</td>
+                <td>{{ round.round_sliders_solved }}</td>
+                <td>{{ round.payoff }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="next-button">{{ next_button }}</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+<script>
+    var slider  = document.getElementById('prot-range');
+    var display = document.getElementById('pct-display');
+    var hidden  = document.getElementById('protection_pct');
+
+    function update() {
+        var v = parseInt(slider.value);
+        display.textContent = v;
+        hidden.value = v;
+    }
+
+    slider.addEventListener('input', update);
+    update();
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('page-load-sound').play().catch(function(){});
+    });
+</script>
+{% endblock %}

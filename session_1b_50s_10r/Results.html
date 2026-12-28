@@ -1,0 +1,79 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Results (Round {{ round_number }}/{{ num_rounds }})
+{% endblock %}
+
+{% block content %}
+
+<audio id="results_sound" src="{% static 'wave.mp3' %}" preload="auto"></audio>
+
+<div class="experiment-card results">
+    <p>
+        Player A chose <b>{{ group.tax_amount }}%</b>. This percentage of Player B's production is transferred to Player A.
+    </p>
+
+    <p class="production-result">
+        Player B produced <b>{{ p2_current_round }} points</b>.
+    </p>
+
+    <p class="own-payoff"> 
+        Therefore, {% if player.id_in_group == 1 %} your (Player A) {% else %} your (Player B) {% endif %} total payoff is <b>{{ player.payoff }}.</b>
+    </p>
+
+    <div class="table-scroll">
+        <table class="results-table">
+            <tr>
+                <th>Round
+                    <br>({{ round_number }}/{{ num_rounds }})
+                </th>
+                <th>Player A 
+                    <br>(tax)</th>
+                <th>Player B 
+                    <br>(produced)</th>
+                <th>Your Payoff</th>
+            </tr>
+            {% for round in round_results %}
+            <tr {% if round.round_number == round_number %}class="current-round"{% endif %}>
+                <td>{{ round.round_number }}</td>
+                <td>{{ round.tax_amount }}</td>
+                <td>{{ round.p2_current_round }}</td>
+                <td>{{ round.payoff }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-payoff-row">
+                <td colspan="3" class="right-aligned">Your Total Payoff: </td>
+                <td>{{ total_payoff }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <p>
+        The bonus conversion rate is <u>100 points = $1.00</u>, rounded to the nearest tenth.
+    </p>
+    {% if round_number == num_rounds %}
+    <p>Please note that this may exclude any potential commissions.</p>
+    {% endif %}
+
+    <div class="next-button">
+        {{ next_button }}
+    </div>
+</div>
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+
+<!-- Play sound when the page loads -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var audio = document.getElementById('results_sound');
+        audio.volume = 0.1;
+        audio.play().catch(function() {});
+    });
+</script>
+
+{% endblock %}
+
+

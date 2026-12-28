@@ -1,0 +1,108 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+Instructions
+{% endblock %}
+
+{% block content %}
+<script>
+    function showBlock(blockId, currentSpanId) {
+        document.getElementById(blockId).classList.remove('hidden');
+        document.getElementById(currentSpanId).style.display = 'none';
+    }
+</script>
+
+<div class="experiment-card instructions">
+    <h3>Instructions</h3>
+
+    <!-- BLOCK 1 -->
+    <div id="block1">
+        <div class="highlight">
+            <p><strong>Your decisions determine your earnings.</strong> Bonus conversion rate: <strong>100 points = $1.00</strong> (rounded to tenths).</p>
+        </div>
+        <p>There are three players: <strong>Player A</strong>, <strong>Player B</strong>, and <strong>Player C</strong>. Each round has {% if has_investment or has_allocation_choice %}three phases{% else %}two phases{% endif %}:</p>
+        <ul>
+            <li><strong>Phase 1:</strong> Players A and B each choose a rate (0–100%).</li>
+            {% if has_investment %}
+            <li><strong>Phase 2:</strong> Player C sees both rates and {% if has_allocation_choice %}makes two decisions: who to pay and a tax reduction level{% else %}sets a tax reduction level{% endif %}.</li>
+            <li><strong>Phase 3:</strong> Player C moves sliders to produce points.</li>
+            {% elif has_allocation_choice %}
+            <li><strong>Phase 2:</strong> Player C sees both rates and decides who to pay.</li>
+            <li><strong>Phase 3:</strong> Player C moves sliders to produce points.</li>
+            {% else %}
+            <li><strong>Phase 2:</strong> Player C sees both rates, then moves sliders to produce points.</li>
+            {% endif %}
+        </ul>
+        <button type="button" id="span1" class="show-span" onclick="showBlock('block2', 'span1')">Continue &rarr;</button>
+    </div>
+
+    <!-- BLOCK 2 -->
+    <div id="block2" class="hidden">
+        <b>Phase 1: Rates</b>
+        <p>Players A and B each independently choose a rate (0–100%) without knowing the other's choice.</p>
+
+        {% if has_allocation_choice %}
+        <b>Phase 2{% if has_investment %} — (a){% endif %}: Who does Player C pay?</b>
+        <p>Player C chooses one of three options:</p>
+        <ul>
+            <li><strong>Pay both</strong> — both rates apply.</li>
+            <li><strong>Pay Player A only</strong> — only A's rate applies; B receives 0%.</li>
+            <li><strong>Pay Player B only</strong> — only B's rate applies; A receives 0%.</li>
+        </ul>
+        {% endif %}
+
+        {% if has_investment %}
+        <b>Phase 2{% if has_allocation_choice %} — (b){% endif %}: Tax reduction level</b>
+        <p>Player C sets a tax reduction level (0–100%, steps of 10%) <em>before producing</em>:</p>
+        <ul>
+            <li>Reduction points = produced × reduction% — these are <strong>consumed</strong> (nobody earns from them) and each one lowers the {% if has_allocation_choice %}active {% endif %}combined rate by <strong>10 percentage points</strong>.</li>
+            <li>Net rate = max(0%, combined rate − reduction pts × 10%).</li>
+        </ul>
+        {% endif %}
+
+        <b>Phase {% if has_investment or has_allocation_choice %}3{% else %}2{% endif %}: Production</b>
+        <p>Player C moves sliders to produce points (up to {{ num_sliders }}). Player C can stop at any time.</p>
+
+        <button type="button" id="span2" class="show-span" onclick="showBlock('block4', 'span2')">Continue &rarr;</button>
+    </div>
+
+    <!-- BLOCK 4 -->
+    <div id="block4" class="hidden">
+        <b>Examples</b>
+        <p>Player A set <strong>40%</strong>, Player B set <strong>20%</strong> (combined: 60%). Player C produced <strong>10 points</strong>.</p>
+
+        {% if has_allocation_choice and not has_investment %}
+        <p><em>Pay both:</em> A gets 4 pts, B gets 2 pts, C keeps 4 pts.</p>
+        <p><em>Pay A only:</em> A gets 4 pts, B gets 0 pts, C keeps 6 pts.</p>
+        <p><em>Pay B only:</em> A gets 0 pts, B gets 2 pts, C keeps 8 pts.</p>
+        {% endif %}
+
+        {% if has_investment and not has_allocation_choice %}
+        <p><em>Tax reduction 0%:</em> 0 pts consumed; net rate = 60%; A gets 4, B gets 2, C keeps 4.</p>
+        <p><em>Tax reduction 30%:</em> 3 pts consumed; remaining = 7; net rate = 30%; A gets 1, B gets 1, C keeps 5.</p>
+        <p><em>Tax reduction 60%:</em> 6 pts consumed; remaining = 4; net rate = 0%; A gets 0, B gets 0, C keeps 4.</p>
+        {% endif %}
+
+        {% if has_investment and has_allocation_choice %}
+        <p><em>Pay both, reduction 0%:</em> 0 pts consumed; net rate = 60%; A gets 4, B gets 2, C keeps 4.</p>
+        <p><em>Pay A only, reduction 0%:</em> active rate = 40%; A gets 4, B gets 0, C keeps 6.</p>
+        <p><em>Pay both, reduction 30%:</em> 3 pts consumed; remaining = 7; net rate = 30%; A gets 1, B gets 1, C keeps 5.</p>
+        {% endif %}
+
+        {% if not has_investment and not has_allocation_choice %}
+        <p>A gets 4 pts (40% of 10), B gets 2 pts (20% of 10), C keeps 10 − 4 − 2 = 4 pts.</p>
+        {% endif %}
+
+        <button type="button" id="span4" class="show-span" onclick="showBlock('block5', 'span4')">Continue &rarr;</button>
+    </div>
+
+    <!-- BLOCK 5 -->
+    <div id="block5" class="hidden">
+        <p>
+            This experiment is for academic research. All participants remain anonymous. Roles are randomly assigned. The game consists of <strong>{{ num_rounds_str }}</strong>, followed by a short survey.
+        </p>
+        <p>Clicking "Next" signifies your informed consent to proceed.</p>
+        {{ next_button }}
+    </div>
+</div>
+{% endblock %}

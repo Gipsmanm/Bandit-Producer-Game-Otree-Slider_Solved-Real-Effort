@@ -1,0 +1,81 @@
+{% extends "global/Page.html" %}
+
+{% block content %}
+
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card comprehension">
+    <h2 class="title">Calculate Player Payoffs</h2>
+
+    <p style="line-height: 1.5; margin-top: 20px;">I. What are the payoffs, if:</p>
+    <ul>
+        <li>In Phase 1: Player A chose <strong>100%</strong> as tax.</li>
+        <li>In Phase 2: Player B produced <strong>10 points</strong>.</li>
+    </ul>
+
+    <div class="scenario">
+        <div class="data-row">
+            <span class="data-label">Player A tax rate:</span>
+            <span class="data-value">100%</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Player B produced:</span>
+            <span class="data-value">10 points</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Player B keeps:</span>
+            <span class="data-value">?</span>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">{{ form.control_question_1.label }}</div>
+            {{ form.control_question_1 }}
+            {{ formfield_errors 'control_question_1' }}
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p style="line-height: 1.5; margin-top: 20px;">II. What are the payoffs, if:</p>
+    <ul>
+        <li>In Phase 1: Player A chose <strong>10%</strong> as tax.</li>
+        <li>In Phase 2: Player B produced <strong>10 points</strong>.</li>
+    </ul>
+
+    <div class="scenario">
+        <div class="data-row">
+            <span class="data-label">Player A tax rate:</span>
+            <span class="data-value">10%</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Player B produced:</span>
+            <span class="data-value">10 points</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Player A receives:</span>
+            <span class="data-value">?</span>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">{{ form.control_question_2.label }}</div>
+            {{ form.control_question_2 }}
+            {{ formfield_errors 'control_question_2' }}
+        </div>
+    </div>
+
+    <div class="next-instruction">
+        Click 'Next' to continue and get assigned your role in the game.
+    </div>
+
+    {{ next_button }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('page-load-sound').play();
+    });
+</script>
+{% endblock %}

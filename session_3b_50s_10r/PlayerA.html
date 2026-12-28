@@ -1,0 +1,66 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Player <strong>A</strong> (Phase 1; Round {{ round_number }}/{{ num_rounds }})
+{% endblock %}
+
+{% block content %}
+
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card decision">
+    <p>
+        In this game you have been assigned the role of Player A.<br>
+        Your, Player B  and Player C decision will determine the percentage of Player D's points production that will be transferred to you.<br>
+    </p>
+
+    {% if round_number > 1 %}
+			<div class="table-scroll">
+    			<table class="results-table">
+    				<tr>
+    					<th>Round</th>
+    					<th>Player A <br>(tax)</th>
+    					<th>Player B <br>(tax)</th>
+                        <th>Player C <br>(tax)</th>
+    					<th>Player D <br>(produced)</th>
+    					<th>Your Payoff</th>
+    				</tr>
+    						{% for round in round_results %}
+    							<tr {% if round.round_number == round_number %}class="current-round"{% endif %}>
+    								<td>{{ round.round_number }}</td>
+    								<td>{{ round.tax_amount_A }}</td>
+    								<td>{{ round.tax_amount_B }}</td>
+                                    <td>{{ round.tax_amount_C }}</td>
+    								<td>{{ round.round_sliders_solved }}</td>
+    								<td>{{ round.payoff }}</td>
+    							</tr>
+    						{% endfor %}
+    			</table>
+			</div>    
+    {% endif %} 
+  
+  
+    <b>Enter the percentage (from 0 to 100) of Player D's points production that will be transferred to you:</b>
+
+    {{ formfields }}
+
+    <p> Click the 'Next' button to move forward. Then Phase 2 will begin, in which Player D will produce.<br>
+        It may take a few minutes.
+
+    <div class="next-button">
+        {{ next_button }}
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('page-load-sound').play();
+    });
+</script>
+{% endblock %}

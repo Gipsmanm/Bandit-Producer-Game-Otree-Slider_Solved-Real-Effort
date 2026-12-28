@@ -1,0 +1,113 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+Instructions
+{% endblock %}
+
+{% block content %}
+<script>
+    function showBlock(blockId, currentSpanId) {
+        document.getElementById(blockId).classList.remove('hidden');
+        document.getElementById(currentSpanId).style.display = 'none'; 
+    }
+</script>
+
+<div class="experiment-card instructions">
+    <h3>Instructions for the Game</h3>
+
+    <div id="block1">
+        <div class="highlight">
+            <p>
+                <strong>Welcome to the game.</strong><br>
+                Your decisions in this game will determine your earnings, which can be converted into a real monetary bonus. The bonus conversion rate is <strong> 50 points = 100% = $1.00</strong> or ¢100 (cents) rounded to tenths. 
+                Please take your time to read and understand the instructions and questions.  </p>  </div>
+        <p>
+            In this game, there are four players with two distinct roles: Players A, B, and C in one role, and Player D in another role. 
+            The game consists of two sequential phases. In Phase 1, each of Players A, B, and C establishes the percentage of Player D's production that will be transferred to them. 
+            In Phase 2, Player D decides how much to produce. 
+        </p>
+        <button type="button" id="span1" class="show-span" onclick="showBlock('block2', 'span1')">Continue &rarr;</button>
+    </div>
+
+    <div id="block2" class="hidden">
+        <b>Phase 1: Players A, B, and C choose their tax amounts</b>
+        <p>
+            In Phase 1: Each of Players A, B, and C independently selects a percentage between 0% and 100%. 
+            This percentage determines the portion of Player D's production that each player wants to claim. 
+            Players A, B, and C make their decisions simultaneously without knowing what the other players chose.
+            After all three players have made their decisions, Phase 2 commences.
+        </p>
+        
+        <b>Phase 2: Player D decides how much to produce</b>
+        <p>
+            In Phase 2: Player D learns about all the tax percentages chosen by Players A, B, and C and then decides how much to produce within a range of 0 to 50 points. 
+            To produce, Player D moves the sliders. Player D can decide not to produce at all or to stop producing at any time.
+            After Phase 2, the earnings will be calculated and announced based on the decisions made by all four players.
+        </p>
+        <button type="button" id="span2" class="show-span" onclick="showBlock('block3', 'span2')">Continue &rarr;</button>
+    </div>
+
+    <div id="block3" class="hidden">
+        <b>Payoff calculation rules</b>
+        <p>
+            <strong>Case 1:</strong> If the total tax percentage claimed by Players A, B, and C is 100% or less:
+        </p>
+        <ul>
+            <li>Each of Players A, B, and C receives their claimed percentage of Player D's total production</li>
+            <li>Player D keeps whatever remains after the other players' shares are deducted</li>
+        </ul>
+        <p>
+            <strong>Case 2:</strong> If the total tax percentage claimed by Players A, B, and C exceeds 100%:
+        </p>
+        <ul>
+            <li>Player D's entire production is divided proportionally among Players A, B, and C based on their claimed percentages</li>
+            <li>Player D receives nothing (0 points)</li>
+        </ul>
+        <button type="button" id="span3" class="show-span" onclick="showBlock('block4', 'span3')">Continue &rarr;</button>
+    </div>
+
+    <div id="block4" class="hidden">
+        <b>Example of payoff determination</b>
+        <p>
+            <strong>Example 1:</strong> Total tax = 60%
+            <br>
+            Player A: 20%, Player B: 20%, Player C: 20% (total: 60%).
+            <br>
+            Player D produced 50 points.
+        </p>
+        <ul>
+            <li>Player A gets: 10 points</li>
+            <li>Player B gets: 10 points</li>
+            <li>Player C gets: 10 points</li>
+            <li>Player D gets: 20 points (what's left)</li>
+        </ul>
+        <p>
+             <strong>Example 2:</strong> Total tax = 250% => 100%
+            <br>
+            Player A: 100%, Player B: 100%, Player C: 50% (total: 250% => 100%).
+            <br>
+            Player D produced 10 points.
+        </p>
+        <ul>
+            <li>Player A gets: 4 points (100/250 = 2/5 of total)</li>
+            <li>Player B gets: 4 points (100/250 = 2/5 of total)</li>
+            <li>Player C gets: 2 points (50/250 = 1/5 of total)</li>
+            <li>Player D gets: 0 points</li>
+        </ul>
+
+        <button type="button" id="span4" class="show-span" onclick="showBlock('block5', 'span4')">Continue &rarr;</button>
+    </div>
+
+    <div id="block5" class="hidden">
+        <p>
+            The experiment is for academic research only. All participants in this experiment will remain anonymous. Roles are randomly assigned. The game consists of <strong>{{ num_rounds_str }}</strong>. After the game, a short survey will be provided.
+            <br> 
+            <br> 
+            Clicking on the "Next" button signifies your informed consent to proceed. 
+        </p>
+        {{ next_button }}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Reflection
+{% endblock %}
+
+{% block content %}
+
+<div class="experiment-card reflection">
+    <h3>Game Summary</h3>
+
+    <div class="summary-section">
+        <p style="font-weight: bold; color: rgb(0, 70, 84); margin-bottom: 12px;">Player Decisions:</p>
+        <div class="decision-grid">
+            <div class="player-box">
+                <strong>Player A</strong>
+                <div class="value">{{ group.tax_amount_A }}%</div>
+            </div>
+            <div class="player-box">
+                <strong>Player B</strong>
+                <div class="value">{{ group.tax_amount_B }}%</div>
+            </div>
+            <div class="player-box">
+                <strong>Player C</strong>
+                <div class="value">{{ group.tax_amount_C }}%</div>
+            </div>
+            <div class="player-box">
+                <strong>Player D</strong>
+                <div class="value">{{ sliders_solved }} pts</div>
+            </div>
+        </div>
+
+        <p>
+            Total tax claimed: {{ group.tax_amount_A }}% + {{ group.tax_amount_B }}% + {{ group.tax_amount_C }}% = <strong>{{ total_tax_amount }}%</strong>
+            {% if total_tax_amount > 100 %}
+            &nbsp;→ exceeds 100%, split proportionally (Player A: {{ tax_amount_received_A }}%, Player B: {{ tax_amount_received_B }}%, Player C: {{ tax_amount_received_C }}%)
+            {% endif %}
+        </p>
+
+        <div class="own-payoff">
+            Your Player {% if player.id_in_group == 1 %}A{% elif player.id_in_group == 2 %}B{% elif player.id_in_group == 3 %}C{% elif player.id_in_group == 4 %}D{% endif %} payoff: {{ player.payoff }}
+        </div>
+    </div>
+
+    <div class="question-box">
+        <p><strong>Please describe your decision-making strategy in this game:</strong></p>
+        <ol>
+            {% if player.id_in_group == 4 %}
+            <li>Why did you choose the specific production level you chose?</li>
+            {% else %}
+            <li>Why did you choose the specific percentages you chose?</li>
+            {% endif %}
+            <li>How did you think about how the other player(s) might respond to your decisions?</li>
+        </ol>
+        {{ formfield "explain_decision" }}
+    </div>
+
+    <div class="next-button">
+        {{ next_button }}
+    </div>
+</div>
+{% endblock %}

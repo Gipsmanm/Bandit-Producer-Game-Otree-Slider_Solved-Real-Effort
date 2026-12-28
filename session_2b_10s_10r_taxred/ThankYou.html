@@ -1,0 +1,42 @@
+{% extends "global/Page.html" %}
+
+{% block title %}Thank You for Participating!{% endblock %}
+
+{% block content %}
+<audio id="thankyou" src="{% static 'ThankYou.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card thank-you">
+    <h3>Thank You for Your Contribution!</h3>
+    <p>Your participation in this study is greatly valued. If you have questions or feedback, please feel free to contact us.</p>
+    <p>
+        <strong>Contact: Misha Gipsman</strong><br>
+        Ariel University, Israel<br>
+        Email: <a href="mailto:mihail.zelidin@usm.md">mihail.zelidin@usm.md</a>
+    </p>
+    <h4>You will be automatically redirected in <span id="countdown">20</span> seconds.
+        If you prefer, click <a href="https://connect.cloudresearch.com/participant/project/8ee3db2f3c22439da24670537eb03673/complete">here</a> to proceed now.</h4>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var audio = document.getElementById('thankyou');
+        audio.volume = 0.1;
+        audio.play().catch(function(){});
+    });
+
+    var secondsLeft = 20;
+    var countdownEl = document.getElementById('countdown');
+    var timer = setInterval(function() {
+        secondsLeft--;
+        countdownEl.textContent = secondsLeft;
+        if (secondsLeft <= 0) {
+            clearInterval(timer);
+            window.location.href = "https://connect.cloudresearch.com/participant/project/8ee3db2f3c22439da24670537eb03673/complete";
+        }
+    }, 1000);
+</script>
+{% endblock %}

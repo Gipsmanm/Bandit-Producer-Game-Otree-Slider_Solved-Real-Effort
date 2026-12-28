@@ -1,0 +1,87 @@
+{% extends "global/Production.html" %}
+
+{% block distribution %}
+<div class="dist-table">
+    <div class="dist-cell" id="cell-a">
+        <div class="label">Player A receives</div>
+        <div class="value"><span id="val-a">0</span> pts</div>
+    </div>
+    <div class="dist-cell" id="cell-b">
+        <div class="label">Player B receives</div>
+        <div class="value"><span id="val-b">0</span> pts</div>
+    </div>
+    <div class="dist-cell you" id="cell-c">
+        <div class="label">You keep</div>
+        <div class="value"><span id="val-c">0</span> pts</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block grid_spacing %}spaced{% endblock %}
+
+{% block after_grid_instructions %}
+<div class="slider-text">
+    <p>Round {{ round_number }}/{{ num_rounds }} — move sliders to the middle to produce points. You can stop at any time.</p>
+    <div class="badge-row">
+        <span class="badge badge-alloc">Paying: <strong>{{ allocation_label }}</strong></span>
+        <span class="badge badge-def">Tax reduction: <strong>{{ protection_pct }}%</strong> of produced points</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block production_scripts %}
+<script>
+"use strict";
+ot.onStartPage(function () {
+    vars.classes  = {};
+    vars.progress = js_vars.progress;
+    ot.enableInputs();
+
+});
+ot.onInput(function (name, value) {
+    ot.sendLive("move", { name, value: parseInt(value) });
+});
+ot.onLive('feedback', function (data) {
+    vars.classes[data.name] = data.solved ? "is-valid" : null;
+    if (data.solved) document.getElementById('slider-sound').play().catch(function(){});
+});
+
+var _protPct  = {{ protection_pct }};
+var _effA     = {{ eff_A }};
+var _effB     = {{ eff_B }};
+var _combined = {{ combined_active }};
+
+function updateDist(produced) {
+    var pPts   = Math.round(produced * _protPct / 100);
+    var taxPts = produced - pPts;
+    var effTax = Math.max(0, _combined - pPts * 10);
+    var a = 0, b = 0, c = 0;
+    if (effTax === 0 || _combined === 0) {
+        c = taxPts;
+    } else if (effTax <= 100) {
+        a = Math.round(taxPts * effTax * _effA / (_combined * 100));
+        b = Math.round(taxPts * effTax * _effB / (_combined * 100));
+        c = Math.max(0, taxPts - a - b);
+    } else {
+        a = _combined > 0 ? Math.round(taxPts * _effA / _combined) : 0;
+        b = taxPts - a;
+        c = 0;
+    }
+    document.getElementById('val-a').textContent = a;
+    document.getElementById('val-b').textContent = b;
+    document.getElementById('val-c').textContent = c;
+    document.getElementById('cell-a').classList.toggle('zero', a === 0);
+    document.getElementById('cell-b').classList.toggle('zero', b === 0);
+}
+
+ot.onLive('progress', function (data) {
+    Object.assign(vars.progress, data);
+    if (data.terminated) ot.completePage();
+    updateDist(vars.progress.solved);
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('page-load-sound').play().catch(function(){});
+});
+</script>
+{% endblock %}

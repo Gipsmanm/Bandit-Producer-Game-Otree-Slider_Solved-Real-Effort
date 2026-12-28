@@ -1,0 +1,135 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block title %}
+    Survey
+{% endblock %}
+
+{% block content %}
+
+<audio id="page-load-sound" src="{% static 'Page.wav' %}" preload="auto"></audio>
+
+<div class="experiment-card study-survey">
+    <h3>Please fill out a few short questions.</h3>
+    <hr>
+    <p class="section-title">I. If you had the opposite role:</p>
+
+			{% if player.id_in_group == 3 %}
+			<div class="question-section">
+					{% if player.dynamic_label_producer %}
+							<label for="id_if_you_assigned">{{ player.dynamic_label_producer }}</label>
+							<input type="number" id="id_if_you_assigned" name="if_you_assigned" min="0" max="100" required>
+					{% endif %}
+			</div>
+			{% else %}
+					<div class="question-section">
+							{% if player.dynamic_label_bandit_1 %}
+									<label for="id_if_you_assigned_playera_A1">{{ player.dynamic_label_bandit_1 }}</label>
+									<input type="number" name="if_you_assigned_playera_1" id="id_if_you_assigned_playera_A1" min="0" max="100" required>
+							{% endif %}
+					</div>
+	
+					<div class="question-section">
+							{% if player.dynamic_label_bandit_2 %}
+									<label for="id_if_you_assigned_playera_A2">{{ player.dynamic_label_bandit_2 }}</label>
+									<input type="number" name="if_you_assigned_playera_2" id="id_if_you_assigned_playera_A2" min="0" max="100" required>
+							{% endif %}
+					</div>
+        {% endif %}
+<hr>
+    <p class="section-title">II. <span class="emphasis">Rate the importance of the following values as a life-guiding principle for you. 
+        <br> Use the 8-point scale (from 0 to 8):</span></p>
+    <div class="table-scroll">
+        <table>
+            <tr>
+                <th>0</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+                <th>8</th>
+            </tr>
+            <tr>
+                <td>Opposed to my principles</td>
+                <td>Not important for me</td>
+                <td>Slightly important</td>
+                <td>Moderately important</td>
+                <td>Important</td>
+                <td>Quite important</td>
+                <td>Very important</td>
+                <td>Extremely important</td>
+                <td>Of supreme importance</td>
+            </tr>
+        </table>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.power.label }}</label>
+        <div class="radio-buttons-container">{{ form.power }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.achievement.label }}</label>
+        <div class="radio-buttons-container">{{ form.achievement }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.hedonism.label }}</label>
+        <div class="radio-buttons-container">{{ form.hedonism }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.stimulation.label }}</label>
+        <div class="radio-buttons-container">{{ form.stimulation }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.self_direction.label }}</label>
+        <div class="radio-buttons-container">{{ form.self_direction }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.universalism.label }}</label>
+        <div class="radio-buttons-container">{{ form.universalism }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.benevolence.label }}</label>
+        <div class="radio-buttons-container">{{ form.benevolence }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.tradition.label }}</label>
+        <div class="radio-buttons-container">{{ form.tradition }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.conformity.label }}</label>
+        <div class="radio-buttons-container">{{ form.conformity }}</div>
+    </div>
+    <hr>
+    <div class="form-group inline-radio">
+        <label class="bold-label">{{ form.security.label }}</label>
+        <div class="radio-buttons-container">{{ form.security }}</div>
+    </div>
+    <hr>
+    {{ next_button }}
+
+</div>
+{% endblock %}
+{% block scripts %}
+
+<script src="{{ static 'otree-front-1.3.b1.js' }}"></script>
+
+<!-- Play sound when the page loads -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('page-load-sound').play();
+    });
+</script>
+
+
+{% endblock %}

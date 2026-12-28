@@ -1,0 +1,227 @@
+:root {
+    --ink: #19343a;
+    --heading: #004654;
+    --muted: #54666b;
+    --accent: #08788c;
+    --aqua: #0dcaf0;
+    --line: #d4e0e3;
+    --tint: #f4fbfd;
+    --own-bg: #eaf7f0;
+    --own-ink: #1a693b;
+    --radius: 15px;
+    --shadow: 0 3px 16px rgba(0, 56, 67, .09);
+}
+
+body {
+    background: #f4f4f4;
+    color: var(--ink);
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+}
+
+.otree-body.container {
+    max-width: 940px;
+    padding: 0 clamp(12px, 3vw, 24px) 32px;
+}
+
+.otree-title.page-header {
+    margin: clamp(20px, 4vw, 48px) 0 16px;
+    padding: 0;
+    color: var(--heading);
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.otree-title:empty { display: none; }
+.otree-form { display: flow-root; }
+
+.experiment-card,
+.otree-wait-page .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.experiment-card {
+    margin: 16px auto;
+    padding: clamp(18px, 4vw, 40px) clamp(16px, 5vw, 50px);
+}
+
+.experiment-card > :last-child,
+.experiment-card p:last-child { margin-bottom: 0; }
+.experiment-card p, .experiment-card ul, .experiment-card ol { margin-bottom: 1rem; }
+.experiment-card img { max-width: 100%; height: auto; }
+.experiment-card .slider-example { display: block; width: 300px; margin: 16px auto; }
+
+.experiment-card h3, .experiment-card .title {
+    margin: 0 0 20px;
+    color: var(--heading);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 650;
+}
+
+.section-title, .question-text, .choices-label,
+.instructions b, .decision > b {
+    display: block;
+    color: var(--heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 20px 0 8px;
+}
+
+.experiment-card a { color: var(--accent); overflow-wrap: anywhere; }
+.next-button { margin-top: 22px; }
+.experiment-card > .otree-btn-next { margin-top: 12px; }
+.experiment-card hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; opacity: 1; }
+
+.otree-body .btn-primary, .show-span {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    padding: .48rem 1.15rem;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.otree-body .btn-primary:hover, .show-span:hover { background: var(--heading); }
+.otree-body .btn-primary:disabled { opacity: .55; cursor: default; }
+.otree-body :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.otree-body .form-control:focus, .otree-body .form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(13, 202, 240, .18);
+}
+.otree-body .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.experiment-card input[type=radio], .experiment-card input[type=range] { accent-color: var(--accent); }
+.experiment-card textarea { min-height: 7rem; resize: vertical; }
+
+/* Staged instructions, comprehension questions and reflection. */
+.instructions .hidden { display: none; }
+.show-span { margin: 4px 0 12px; }
+.highlight, .scenario, .question-box, .info-box, .info-highlight, .highlight-box,
+.payment-info, .next-instruction {
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: var(--tint);
+    border-left: 4px solid var(--aqua);
+    border-radius: 6px;
+}
+.scenario .question-box { background: white; border: 1px solid var(--line); }
+.question-text { margin-top: 0; }
+.data-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.data-label { color: var(--muted); }
+.data-value { font-weight: bold; color: var(--heading); text-align: end; }
+.example-section { text-align: center; }
+.section, .summary-section { margin-bottom: 24px; }
+
+/* Keep each role's own table and columns, including two-row headings. */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 16px 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.table-scroll table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: .85rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+.table-scroll th, .table-scroll td {
+    min-width: 4rem;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid var(--line);
+}
+.table-scroll th { background: #f0f4f8; color: var(--heading); font-weight: 600; }
+.table-scroll .current-round td { background: #e7f7fa; color: var(--heading); font-weight: 700; }
+.table-scroll tfoot td, .table-scroll .total-payoff-row td {
+    border-top: 2px solid var(--line);
+    background: var(--own-bg);
+    font-weight: 700;
+}
+.table-scroll .right-aligned { text-align: right; }
+
+/* Earnings and rates only appear where the session supplies them. */
+.breakdown, .decision-summary, .decision-grid, .key-info, .rates-box, .decision .tax-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+.bd-cell, .player-box, .player-decision, .info-item, .rate-cell {
+    text-align: center;
+    background: var(--tint);
+    border: 1px solid #bce3eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.bd-cell .lbl, .player-box > strong, .player-decision > strong, .info-label, .rate-cell .lbl {
+    display: block;
+    color: var(--muted);
+    font-size: .8rem;
+    margin-bottom: 3px;
+}
+.bd-cell .val, .player-box .value, .player-decision .value, .info-value, .rate-cell .val {
+    display: block;
+    color: var(--heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.bd-cell.you, .own-payoff {
+    background: var(--own-bg);
+    border: 1px solid #a8d6bc;
+    border-radius: 8px;
+}
+.bd-cell.you .val, .you-tag, .own-payoff { color: var(--own-ink); }
+.own-payoff { padding: 12px 16px; font-weight: 600; }
+.own-payoff .info-value { color: var(--own-ink); }
+.production-result { padding: 12px 16px; background: var(--tint); border: 1px solid #bce3eb; border-radius: 8px; }
+.you-tag { font-size: .75rem; }
+.choice-banner { margin: 14px 0; border-left: 4px solid; border-radius: 6px; padding: 12px 16px; }
+.choice-default { background: #f0f4f8; border-color: #87979a; }
+.choice-A { background: #e8f5e9; border-color: #388e3c; }
+.choice-B { background: #e3f2fd; border-color: #1976d2; }
+
+/* The two protection decisions share the same rate and reduction controls. */
+.rate-cell.high .val { color: #a33527; }
+.slider-wrap { margin: 12px 0 6px; }
+.prot-slider { width: 100%; height: 8px; cursor: pointer; }
+.ticks-row { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; }
+.big-pct { text-align: center; font-size: 2.5rem; font-weight: 700; color: var(--heading); }
+
+/* Survey questions and the nine-point response scale. */
+.study-survey .table-scroll table { min-width: 44rem; }
+.question-section { background: #f8fafb; border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; }
+.question-section label, .bold-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.question-section input[type=number] { width: 7rem; max-width: 100%; padding: 6px 10px; border: 1px solid #9aafb4; border-radius: 6px; }
+.radio-buttons-container .form-check-inline { margin: 3px 14px 3px 0; }
+.radio-buttons-container label, .radio-buttons-container input { cursor: pointer; }
+.thank-you { text-align: center; }
+.thank-you h4 { margin-top: 24px; font-size: 1.1rem; line-height: 1.5; }
+
+/* oTree supplies the waiting indicator and the countdown. */
+.otree-wait-page.container { max-width: 780px; padding-inline: 12px; }
+.otree-wait-page .card { margin: clamp(24px, 7vh, 60px) auto; overflow: hidden; }
+.otree-wait-page__title.card-header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 22px clamp(16px, 4vw, 30px) 16px;
+    color: var(--heading);
+    font-size: 1.25rem;
+    font-weight: 650;
+}
+.otree-wait-page .card-body { min-width: 0; margin: 0; padding: 20px clamp(16px, 4vw, 30px) 28px; }
+.wait-history-caption { color: var(--muted); margin: 16px 0 0; }
+.otree-wait-page .progress { height: 10px; border-radius: 6px; }
+.otree-wait-page .progress-bar { background-color: var(--accent); }
+.otree-timer.alert { background: #fff6e5; border: 1px solid #e7d4ac; color: #705117; }
+.otree-timer p { margin: 0; }

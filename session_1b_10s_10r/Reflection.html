@@ -1,0 +1,54 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Reflection
+{% endblock %}
+
+{% block content %}
+
+<div class="experiment-card reflection">
+    <h3>Game Summary — All Rounds</h3>
+
+    <div class="table-scroll">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Round</th>
+                    <th>Player A<br>(tax)</th>
+                    <th>Player B<br>(produced)</th>
+                    <th>Your Payoff</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for round in round_results %}
+                <tr>
+                    <td>{{ round.round_number }}</td>
+                    <td>{{ round.tax_amount }}</td>
+                    <td>{{ round.p2_current_round }}</td>
+                    <td>{{ round.payoff }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="total-payoff-row">
+                    <td colspan="3" class="right-aligned">Your Total Payoff:</td>
+                    <td>{{ total_payoff }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="question-box">
+        <p><strong>Please describe your decision-making strategy in this game:</strong></p>
+        <ol>
+            <li>Why did you choose the specific percentages / production levels you chose?</li>
+            <li>How did you think about how the other player(s) might respond to your decisions?</li>
+        </ol>
+        {{ formfield "explain_decision" }}
+    </div>
+
+    <div class="next-button">
+        {{ next_button }}
+    </div>
+</div>
+{% endblock %}

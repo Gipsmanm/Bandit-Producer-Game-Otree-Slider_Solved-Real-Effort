@@ -1,0 +1,90 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+Instructions
+{% endblock %}
+
+{% block content %}
+<script>
+    function showBlock(blockId, currentSpanId) {
+        document.getElementById(blockId).classList.remove('hidden');
+        document.getElementById(currentSpanId).style.display = 'none';
+    }
+</script>
+
+<div class="experiment-card instructions">
+    <h3>Instructions for the Game</h3>
+
+    <div id="block1">
+        <div class="highlight">
+            <p>
+                <strong>Welcome to the game.</strong><br>
+                Your decisions in this game will determine your earnings, which can be converted into a real monetary bonus. The bonus conversion rate is <strong>100 points = $1.00</strong> (rounded to tenths).
+                Please take your time to read and understand the instructions and questions.
+            </p>
+        </div>
+        <p>
+            In this game, there are two players: Player A and Player B.
+            The game consists of two sequential phases. In Phase 1, Player A chooses the percentage of Player B's production that will be transferred to them.
+            In Phase 2, Player B decides how much to produce.
+        </p>
+        <button type="button" id="span1" class="show-span" onclick="showBlock('block2', 'span1')">Continue &rarr;</button>
+    </div>
+
+    <div id="block2" class="hidden">
+        <b>Phase 1: Player A chooses the tax amount</b>
+        <p>
+            In Phase 1: Player A selects a percentage between 0% and 100%.
+            This percentage determines the portion of Player B's production that Player A claims.
+            After Player A's decision, Phase 2 commences.
+        </p>
+
+        <b>Phase 2: Player B decides how much to produce</b>
+        <p>
+            In Phase 2: Player B learns Player A's tax percentage and then decides how much to produce within a range of 0 to {{ num_sliders }} points.
+            To produce, Player B moves the sliders. Player B can decide not to produce at all or to stop producing at any time.
+            After Phase 2, the earnings will be calculated and announced based on the decisions made by both players.
+        </p>
+        <button type="button" id="span2" class="show-span" onclick="showBlock('block3', 'span2')">Continue &rarr;</button>
+    </div>
+
+    <div id="block3" class="hidden">
+        <b>Payoff calculation rules</b>
+        <ul>
+            <li>Player A receives their claimed percentage of Player B's total production.</li>
+            <li>Player B keeps whatever remains after Player A's share is deducted.</li>
+        </ul>
+        <button type="button" id="span3" class="show-span" onclick="showBlock('block4', 'span3')">Continue &rarr;</button>
+    </div>
+
+    <div id="block4" class="hidden">
+        <b>Example of payoff determination</b>
+        <p>
+            <strong>Example 1:</strong> Player A chose 100% tax. Player B produced 10 points.
+        </p>
+        <ul>
+            <li>Player A gets: 10 points (100% of 10)</li>
+            <li>Player B gets: 0 points (10 − 10 = 0)</li>
+        </ul>
+        <p>
+            <strong>Example 2:</strong> Player A chose 10% tax. Player B produced 10 points.
+        </p>
+        <ul>
+            <li>Player A gets: 1 point (10% of 10)</li>
+            <li>Player B gets: 9 points (10 − 1 = 9)</li>
+        </ul>
+        <button type="button" id="span4" class="show-span" onclick="showBlock('block5', 'span4')">Continue &rarr;</button>
+    </div>
+
+    <div id="block5" class="hidden">
+        <p>
+            The experiment is for academic research only. All participants will remain anonymous. Roles are randomly assigned. The game consists of <strong>{{ num_rounds_str }}</strong>. After the game, a short survey will be provided.
+            <br><br>
+            Clicking on the "Next" button signifies your informed consent to proceed.
+        </p>
+        {{ next_button }}
+    </div>
+
+</div>
+
+{% endblock %}

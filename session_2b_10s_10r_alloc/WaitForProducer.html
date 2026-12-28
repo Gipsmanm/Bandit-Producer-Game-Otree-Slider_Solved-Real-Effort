@@ -1,0 +1,40 @@
+{% extends "global/WaitPage.html" %}
+
+{% block content %}
+<p class="otree-wait-page__body">{{ body_text }}</p>
+
+{% if round_results %}
+<p class="wait-history-caption">Your results so far:</p>
+<div class="table-scroll">
+    <table class="wait-history-table">
+        <thead>
+            <tr>
+                <th rowspan="2">Round</th>
+                <th rowspan="2">A rate</th>
+                <th rowspan="2">B rate</th>
+                <th rowspan="2">Who paid</th>
+                <th colspan="2">Player C</th>
+                <th rowspan="2">Your Payoff</th>
+            </tr>
+            <tr>
+                <th>Tax reduction</th>
+                <th>Produced</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for round in round_results %}
+            <tr>
+                <td>{{ round.round_number }}</td>
+                <td>{{ round.tax_amount_A }}</td>
+                <td>{{ round.tax_amount_B }}</td>
+                <td>{{ round.allocation_choice }}</td>
+                <td>{{ round.protection_pct }}</td>
+                <td>{{ round.round_sliders_solved }}</td>
+                <td>{{ round.payoff }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

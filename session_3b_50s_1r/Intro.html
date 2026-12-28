@@ -1,0 +1,128 @@
+{% block title %}
+Instructions
+{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f4f4f4;  /* Aa light grey background */
+    }
+
+    .instructions-container {
+        font-family: Helvetica, sans-serif;
+        text-align: left;
+        color: rgb(0, 0, 0);
+        background-color: white;
+        padding: 40px 50px;
+        border-radius: 15px;
+        margin: 50px auto;
+        max-width: 800px; 
+        box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);  /* subtle shadow */
+    }
+
+    h3 {
+        color: rgba(13, 202, 240, 1.0);
+        margin-bottom: 20px;  /* space below the heading */
+    }
+
+    h4 {
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        line-height: 1.5;  
+        margin-bottom: 20px;  /* space between paragraphs */
+    }
+
+    b {
+        display: block;  /* bold text appear on its own line */
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-size: 18px;
+        color: rgb(0, 70, 84);
+    }
+
+</style>
+
+<div class="instructions-container">
+    <h3>Instructions for the Game</h3>
+    <p>
+        Welcome to the game. Your decisions in this game will determine your earnings, which can be converted into a real monetary bonus. The bonus conversion rate is 100% points = $1.00 or ¢100 (cents) rounded to tenths. 
+        Please take your time to read and understand the instructions and questions. The speed at which you complete the forms will not influence your payments.        
+    </p>
+    <p>
+        In this game, there are four players: Players A, B, C, and D.
+        The game consists of two sequential phases. In Phase 1, each of Players A, B, and C establishes the percentage of Player D's production that will be transferred to them.
+        In Phase 2, Player D decides how much to produce.
+    </p>
+    <b>Phase 1: Players A, B, and C choose their tax amounts</b>
+    <p>
+        In Phase 1: Each of Players A, B, and C independently selects a percentage between 0% and 100%.
+        This percentage determines the portion of Player D's production that each of them wants to claim.
+        Players A, B, and C make their decisions simultaneously without knowing what the others chose.
+        After all three players have made their decisions, Phase 2 commences.
+    </p>
+
+    <b>Phase 2: Player D decides how much to produce</b>
+    <p>
+        In Phase 2: Player D learns about all the tax percentages chosen by Players A, B, and C and then decides how much to produce within a range of 0 to 50 points.
+        To produce, Player D moves the sliders. Player D can decide not to produce at all or to stop producing at any time.
+        After Phase 2, the earnings will be calculated and announced based on the decisions made by all four players.
+    </p>
+
+    <b>Payoff calculation rules</b>
+    <p>
+        <strong>Case 1:</strong> If the total tax percentage claimed by Players A, B, and C is 100% or less:
+        <ul>
+            <li>Each of Players A, B, and C receives their claimed percentage of Player D's total production</li>
+            <li>Player D keeps whatever remains after Players A, B, and C's shares are deducted</li>
+        </ul>
+    </p>
+    <p>
+        <strong>Case 2:</strong> If the total tax percentage claimed by Players A, B, and C exceeds 100%:
+        <ul>
+            <li>Player D's entire production is divided proportionally among Players A, B, and C based on their claimed percentages</li>
+            <li>Player D receives nothing (0 points)</li>
+        </ul>
+    </p>
+
+    <b>Example of payoff determination</b>
+    <p>
+        <strong>Example 1:</strong> Total claims = 60%
+        <br>
+        Player A: 20%, Player B: 20%, Player C: 20% (total: 60%).
+        <br>
+        Player D produced 50 points.
+        <ul>
+            <li>Player A gets: 10 points (20% of 50)</li>
+            <li>Player B gets: 10 points (20% of 50)</li>
+            <li>Player C gets: 10 points (20% of 50)</li>
+            <li>Player D gets: 20 points (what's left)</li>
+        </ul>
+    </p>
+    <p>
+        <strong>Example 2:</strong> Total claims = 250% &rarr; 100%
+        <br>
+        Player A: 100%, Player B: 100%, Player C: 50% (total: 250%).
+        <br>
+        Player D produced 50 points.
+        <ul>
+            <li>Player A gets: 20 points (100/250 = 2/5 of total)</li>
+            <li>Player B gets: 20 points (100/250 = 2/5 of total)</li>
+            <li>Player C gets: 10 points (50/250 = 1/5 of total)</li>
+            <li>Player D gets: 0 points</li>
+        </ul>
+    </p>
+
+    <p>
+        The experiment is for academic research only. All participants in this experiment will remain anonymous. Roles are randomly assigned. The game consists of <strong>1 round</strong>. After the game, a short survey will be provided.
+        <br> 
+        <br> 
+        Clicking on the "Next" button signifies your informed consent to proceed. 
+    </p>
+    {{ next_button }}
+
+</div>
+
+{% endblock %}

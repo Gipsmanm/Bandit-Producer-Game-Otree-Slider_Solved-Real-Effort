@@ -1,0 +1,72 @@
+{% extends "global/Production.html" %}
+
+{% block before_grid_instructions %}
+<div class="slider-text">
+    <p>It's Phase 2, Round {{ round_number }}/{{ num_rounds }}. Decide how much you want to produce by moving sliders into the middle position. <br> You can stop whenever you want.</p>
+</div>
+{% endblock %}
+
+{% block distribution %}
+<p>Player A and Player B together will get <strong> {% if total_tax_amount > 100 %} 100 {% else %} {{ total_tax_amount }}{% endif %}% </strong> 
+    (<span id="dynamicValue">0</span> points) of your production<br/> </p>
+{% endblock %}
+
+{% block production_scripts %}
+<script>
+    "use strict";
+
+    ot.onStartPage(function () {
+        vars.classes = {};
+        vars.progress = js_vars.progress;
+        ot.enableInputs();
+    });
+
+    ot.onInput(function (name, value) {
+        value = parseInt(value);
+        ot.sendLive("move", { name, value });
+    });
+
+    ot.onLive('feedback', function (data) {
+        if (data.solved) {
+            vars.classes[data.name] = "is-valid";
+        } else {
+            vars.classes[data.name] = null;
+        }
+    });
+
+    ot.onLive('progress', function (data) {
+        Object.assign(vars.progress, data);
+        if (data.terminated) {
+            ot.completePage();
+        }
+    });
+
+    ot.onLive('feedback', function (data) {
+        if (data.solved) {
+            vars.classes[data.name] = "is-valid";
+            // Play sound when slider is solved
+            var sliderSound = document.getElementById('slider-sound');
+            sliderSound.play();
+        } else {
+            vars.classes[data.name] = null;
+        }
+    });
+</script>
+
+
+<script>
+ot.onLive('progress', function (data) {
+    Object.assign(vars.progress, data);
+    if (data.terminated) {
+        ot.completePage();
+    }
+    // Compute the dynamic value
+    var taxAmount = {{ total_tax_amount }};
+    if (taxAmount > 100) {
+        taxAmount = 100;
+    }
+    const dynamicValue = Math.round(taxAmount * vars.progress.solved / 100);
+    document.getElementById('dynamicValue').textContent = dynamicValue;
+});
+</script>
+{% endblock %}
